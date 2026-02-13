@@ -1,12 +1,20 @@
 ```mermaid
 graph LR
-    RA[Right Atrium] --> TV[Tricuspid Valve]
-    TV --> RV[Right Ventricle]
-    RV --> PV[Pulmonary Valve]
-    PV --> Rc[Characteristic Impedance]
-    Rc --> L[Inertance]
-    L --> C[Compliance]
-    L --> Rp[Resistance]
-    Rp --> GND[Ground]
-    C --> GND
+    subgraph 右心室
+        V[+] --- Rv[Rv] --- V[-]
+    end
+    
+    V[+] --> D[→ 肺动脉瓣 →]
+    D --> Rc[■ Rc ■]
+    Rc --> L[~ L ~]
+    L --> Node(●)
+    
+    subgraph 动脉负荷
+        Node --> C[|| C ||]
+        Node --> Rp[■ Rp ■]
+    end
+    
+    C --> GND[⊥]
+    Rp --> GND
+    Rv --> GND
 ```
